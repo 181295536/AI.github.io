@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="输入一句开头，让 RNN 为你续写一首歌词。" />
+    <title>织音 · AI 歌词生成器</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="noise"></div>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="织音首页">
+          <span class="brand-mark">音</span>
+          <span>织音实验室</span>
+        </a>
+        <a class="api-link" href="/docs" target="_blank" rel="noreferrer">API 文档 <span>↗</span></a>
+      </header>
+
+      <section class="hero">
+        <div class="eyebrow"><span></span> WORD · RNN SONGWRITER</div>
+        <h1>把一个念头，<br /><em>写成一首歌。</em></h1>
+        <p>给我一句开头，选择创作长度与灵感浓度。剩下的旋律，让模型替你续写。</p>
+      </section>
+
+      <section class="studio" aria-label="歌词生成工作台">
+        <form id="lyrics-form" class="control-panel">
+          <label for="start-text">从这里开始</label>
+          <div class="prompt-wrap">
+            <textarea id="start-text" name="start_text" maxlength="40" rows="3" placeholder="例如：夜风吹过安静的长街" required></textarea>
+            <span id="char-count">0 / 40</span>
+          </div>
+
+          <div class="slider-row">
+            <div>
+              <label for="length">歌词长度</label>
+              <span class="value-badge"><b id="length-value">40</b> 词</span>
+            </div>
+            <input id="length" type="range" min="10" max="120" step="5" value="40" />
+          </div>
+
+          <div class="slider-row">
+            <div>
+              <label for="temperature">灵感浓度</label>
+              <span class="value-badge" id="temperature-label">平衡 · 0.85</span>
+            </div>
+            <input id="temperature" type="range" min="0.3" max="1.5" step="0.05" value="0.85" />
+          </div>
+
+          <div class="quick-starts" aria-label="起始词示例">
+            <span>试试</span>
+            <button type="button" data-prompt="夜风吹过安静的长街">夜风</button>
+            <button type="button" data-prompt="如果思念拥有声音">思念</button>
+            <button type="button" data-prompt="沿着银河寻找一束光">星光</button>
+          </div>
+
+          <button class="generate-button" type="submit">
+            <span class="button-text">开始创作</span>
+            <span class="button-icon">✦</span>
+          </button>
+          <p id="form-message" class="form-message" role="alert"></p>
+        </form>
+
+        <article class="result-panel" aria-live="polite">
+          <div class="result-head">
+            <div>
+              <span class="result-kicker">你的歌词</span>
+              <h2 id="result-title">等待灵感降临</h2>
+            </div>
+            <button id="copy-button" class="copy-button" type="button" disabled>复制歌词</button>
+          </div>
+          <div id="empty-state" class="empty-state">
+            <div class="record"><span></span></div>
+            <p>输入一句话<br />开始一次新的创作</p>
+          </div>
+          <pre id="lyrics-output" class="lyrics-output" hidden></pre>
+          <div id="loading-state" class="loading-state" hidden>
+            <span></span><span></span><span></span>
+            <p>正在捕捉散落的词句…</p>
+          </div>
+        </article>
+      </section>
+
+      <footer><span>RNN GENERATIVE STUDIO</span><span>BUILD 2026 · LYRICS ARE MACHINE-GENERATED</span></footer>
+    </main>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
+
